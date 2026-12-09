@@ -209,6 +209,15 @@ message app {
 		message GainFriendshipRankRewardResponse {
 			optional .entity.Notification notification = 1;
 		}
+
+		message GainUnreceivedFriendshipRankRewardsRequest {
+			optional int64 character_id = 1;
+		}
+
+		message GainUnreceivedFriendshipRankRewardsResponse {
+			repeated .entity.CharacterFriendshipRankReward rewards = 1;
+			optional .entity.Notification notification = 2;
+		}
 	}
 
 	message chat {
@@ -961,6 +970,14 @@ message app {
 		message SetChallengePointRequest {
 			optional int64 event_id = 1;
 			optional int32 point = 2;
+		}
+
+		message SetLiveBoostRequest {
+			optional int32 amount = 1;
+		}
+
+		message SetLiveBoostResponse {
+			optional .entity.LiveBoost live_boost = 1;
 		}
 	}
 
@@ -2843,6 +2860,7 @@ message entity {
 		UnreceiveReason_UNRECEIVE_REASON_UNSPECIFIED = 0;
 		UnreceiveReason_UNRECEIVE_REASON_LIMIT_REACHED = 1;
 		UnreceiveReason_UNRECEIVE_REASON_EXPIRED = 2;
+		UnreceiveReason_UNRECEIVE_REASON_NOT_FOUND = 3;
 	}
 
 	enum ResourceType {
@@ -3681,6 +3699,36 @@ message entity {
 		optional int64 start_at = 2;
 	}
 
+	message PlayerExpGain {
+		optional int32 gained = 1;
+		optional int32 after = 2;
+	}
+
+	message MemberCardExpGain {
+		optional int64 member_card_master_id = 1;
+		optional int32 gained = 2;
+		optional int32 after = 3;
+	}
+
+	message CharacterRankExpGain {
+		optional int64 character_id = 1;
+		optional int32 gained = 2;
+		optional int32 after = 3;
+	}
+
+	message FriendshipExpGain {
+		optional int64 friendship_master_id = 1;
+		optional int32 gained = 2;
+		optional int32 after = 3;
+	}
+
+	message ExpGain {
+		optional .entity.PlayerExpGain player = 1;
+		repeated .entity.MemberCardExpGain member_cards = 2;
+		repeated .entity.CharacterRankExpGain character_ranks = 3;
+		repeated .entity.FriendshipExpGain friendships = 4;
+	}
+
 	message Notification {
 		repeated .entity.Present posted_presents = 1;
 		repeated .entity.MissionCounter mission_counter_diffs = 2;
@@ -3692,6 +3740,7 @@ message entity {
 		repeated .entity.OfflineBonusStartAt offline_bonus_start_ats = 8;
 		repeated .entity.CharacterUnlockedCostume character_unlocked_costumes = 9;
 		repeated .entity.PresentResource discarded_resources = 10;
+		optional .entity.ExpGain exp_gain = 11;
 	}
 
 	message OfflineBonusResource {
@@ -4660,6 +4709,7 @@ service app_carousel_help_CarouselHelpService {
 
 service app_character_CharacterService {
 	rpc GainFriendshipRankReward (.app.character.GainFriendshipRankRewardRequest) returns (.app.character.GainFriendshipRankRewardResponse);
+	rpc GainUnreceivedFriendshipRankRewards (.app.character.GainUnreceivedFriendshipRankRewardsRequest) returns (.app.character.GainUnreceivedFriendshipRankRewardsResponse);
 }
 
 service app_chat_ClientChatService {
@@ -4781,6 +4831,7 @@ service app_debug_DebugService {
 	rpc ResetCircleRankingRewardReceived (.google.protobuf.Empty) returns (.google.protobuf.Empty);
 	rpc GainGachaPoint (.app.debug.GainGachaPointRequest) returns (.app.debug.GainGachaPointResponse);
 	rpc SetChallengePoint (.app.debug.SetChallengePointRequest) returns (.app.debug.EmptyResponse);
+	rpc SetLiveBoost (.app.debug.SetLiveBoostRequest) returns (.app.debug.SetLiveBoostResponse);
 }
 
 service app_deck_DeckService {

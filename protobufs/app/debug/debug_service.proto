@@ -1,6 +1,7 @@
 syntax = "proto3";
 
 import "entity/live.proto";
+import "entity/liveboost.proto";
 import "entity/member_card.proto";
 import "entity/present.proto";
 import "entity/support_card.proto";
@@ -228,6 +229,14 @@ message SetChallengePointRequest {
 	int32 point = 2;
 }
 
+message SetLiveBoostRequest {
+	int32 amount = 1;
+}
+
+message SetLiveBoostResponse {
+	.entity.LiveBoost live_boost = 1;
+}
+
 service DebugService {
 	rpc GainItem (.app.debug.GainItemRequest) returns (.app.debug.GainItemResponse);
 	rpc GainGem (.app.debug.GainGemRequest) returns (.app.debug.GainGemResponse);
@@ -262,4 +271,5 @@ service DebugService {
 	rpc ResetCircleRankingRewardReceived (.google.protobuf.Empty) returns (.google.protobuf.Empty);
 	rpc GainGachaPoint (.app.debug.GainGachaPointRequest) returns (.app.debug.GainGachaPointResponse);
 	rpc SetChallengePoint (.app.debug.SetChallengePointRequest) returns (.app.debug.EmptyResponse);
+	rpc SetLiveBoost (.app.debug.SetLiveBoostRequest) returns (.app.debug.SetLiveBoostResponse);
 }

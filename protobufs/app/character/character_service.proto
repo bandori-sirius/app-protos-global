@@ -15,6 +15,16 @@ message GainFriendshipRankRewardResponse {
 	.entity.Notification notification = 1;
 }
 
+message GainUnreceivedFriendshipRankRewardsRequest {
+	int64 character_id = 1;
+}
+
+message GainUnreceivedFriendshipRankRewardsResponse {
+	repeated .entity.CharacterFriendshipRankReward rewards = 1;
+	.entity.Notification notification = 2;
+}
+
 service CharacterService {
 	rpc GainFriendshipRankReward (.app.character.GainFriendshipRankRewardRequest) returns (.app.character.GainFriendshipRankRewardResponse);
+	rpc GainUnreceivedFriendshipRankRewards (.app.character.GainUnreceivedFriendshipRankRewardsRequest) returns (.app.character.GainUnreceivedFriendshipRankRewardsResponse);
 }

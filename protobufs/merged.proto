@@ -249,8 +249,18 @@ message app {
 			.entity.Notification notification = 1;
 		}
 
+		message GainUnreceivedFriendshipRankRewardsRequest {
+			int64 character_id = 1;
+		}
+
+		message GainUnreceivedFriendshipRankRewardsResponse {
+			repeated .entity.CharacterFriendshipRankReward rewards = 1;
+			.entity.Notification notification = 2;
+		}
+
 		service CharacterService {
 			rpc GainFriendshipRankReward (.app.character.GainFriendshipRankRewardRequest) returns (.app.character.GainFriendshipRankRewardResponse);
+			rpc GainUnreceivedFriendshipRankRewards (.app.character.GainUnreceivedFriendshipRankRewardsRequest) returns (.app.character.GainUnreceivedFriendshipRankRewardsResponse);
 		}
 	}
 
@@ -1189,6 +1199,14 @@ message app {
 			int32 point = 2;
 		}
 
+		message SetLiveBoostRequest {
+			int32 amount = 1;
+		}
+
+		message SetLiveBoostResponse {
+			.entity.LiveBoost live_boost = 1;
+		}
+
 		service DebugService {
 			rpc GainItem (.app.debug.GainItemRequest) returns (.app.debug.GainItemResponse);
 			rpc GainGem (.app.debug.GainGemRequest) returns (.app.debug.GainGemResponse);
@@ -1223,6 +1241,7 @@ message app {
 			rpc ResetCircleRankingRewardReceived (.google.protobuf.Empty) returns (.google.protobuf.Empty);
 			rpc GainGachaPoint (.app.debug.GainGachaPointRequest) returns (.app.debug.GainGachaPointResponse);
 			rpc SetChallengePoint (.app.debug.SetChallengePointRequest) returns (.app.debug.EmptyResponse);
+			rpc SetLiveBoost (.app.debug.SetLiveBoostRequest) returns (.app.debug.SetLiveBoostResponse);
 		}
 	}
 
@@ -4329,6 +4348,36 @@ message entity {
 		int64 start_at = 2;
 	}
 
+	message PlayerExpGain {
+		int32 gained = 1;
+		int32 after = 2;
+	}
+
+	message MemberCardExpGain {
+		int64 member_card_master_id = 1;
+		int32 gained = 2;
+		int32 after = 3;
+	}
+
+	message CharacterRankExpGain {
+		int64 character_id = 1;
+		int32 gained = 2;
+		int32 after = 3;
+	}
+
+	message FriendshipExpGain {
+		int64 friendship_master_id = 1;
+		int32 gained = 2;
+		int32 after = 3;
+	}
+
+	message ExpGain {
+		PlayerExpGain player = 1;
+		repeated MemberCardExpGain member_cards = 2;
+		repeated CharacterRankExpGain character_ranks = 3;
+		repeated FriendshipExpGain friendships = 4;
+	}
+
 	message Notification {
 		repeated Present posted_presents = 1;
 		repeated MissionCounter mission_counter_diffs = 2;
@@ -4340,6 +4389,7 @@ message entity {
 		repeated OfflineBonusStartAt offline_bonus_start_ats = 8;
 		repeated CharacterUnlockedCostume character_unlocked_costumes = 9;
 		repeated PresentResource discarded_resources = 10;
+		ExpGain exp_gain = 11;
 	}
 
 	message OfflineBonusResource {
@@ -4511,6 +4561,7 @@ message entity {
 		UNRECEIVE_REASON_UNSPECIFIED = 0;
 		UNRECEIVE_REASON_LIMIT_REACHED = 1;
 		UNRECEIVE_REASON_EXPIRED = 2;
+		UNRECEIVE_REASON_NOT_FOUND = 3;
 	}
 
 	message PresentResource {
